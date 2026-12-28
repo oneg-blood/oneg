@@ -2,49 +2,63 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="oneg.dev">
-  <title>oneg.dev</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #ffffff;
-      --fg: #1a1a1a;
-      --link: #0b57d0;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121212;
-        --fg: #eaeaea;
-        --link: #8ab4f8;
-      }
-    }
-    html, body { height: 100%; margin: 0; }
-    body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      box-sizing: border-box;
-      padding: 1rem;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      text-align: center;
-    }
-    main { max-width: 40rem; }
-    h1 { font-size: 2.5rem; font-weight: 600; margin: 0 0 0.5rem; }
-    p { margin: 0.5rem 0; font-size: 1.125rem; }
-    a { color: var(--link); }
-    a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Haemotep, God of Blood | ONEG.DEV</title>
+  <meta name="description" content="The mythic-comedic ascension of a spaghetti-coder, powered by Blood and AI, by the grace of Haemotep, God of Blood.">
+  <meta name="theme-color" content="#080507">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/haemotep.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <h1>oneg.dev</h1>
-    <p>Coming soon.</p>
-    <p><a href="https://github.com/oneg-blood/oneg">GitHub repository</a></p>
-  </main>
+  <section class="stage" id="stage" role="region" aria-labelledby="ritual-title" data-act="1" data-motion="full">
+    <div class="cam" id="cam">
+      <div class="frame" id="frame">
+        <img class="art" src="assets/haemotep.webp" width="1920" height="1080" alt="Haemotep, God of Blood, enthroned between flaming braziers, raising a red Blood-Ankh staff in one hand and holding an open grimoire of code glyphs in the other, flanked by golden scarabs, with blood rivers running down the temple steps." decoding="async" fetchpriority="high">
+        <div class="dais" aria-hidden="true"></div>
+        <div class="mist" aria-hidden="true"></div>
+        <div class="rig" id="rig" aria-hidden="true"></div>
+      </div>
+      <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+    </div>
+    <div class="grade" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <h1 class="sr-only" id="ritual-title">Haemotep, God of Blood: the ritual that turns a spaghetti-coder into a Blood-pilled Chad developer</h1>
+    <p class="caption" id="caption" role="status" aria-live="polite"></p>
+    <div class="finale" id="finale" data-visible="true">
+      <p class="finale-kicker">ONEG.DEV</p>
+      <p class="finale-title">ALL HAIL HAEMOTEP</p>
+      <p class="finale-tagline">Blood-pilled. AI-powered. Zero GC, maximum incantation.</p>
+      <p class="finale-links"><a href="https://github.com/oneg-blood/oneg">GitHub: oneg-blood/oneg</a><span aria-hidden="true"> · </span><a href="https://blood-lang.org">Blood language</a></p>
+    </div>
+    <div class="hud" role="region" aria-label="Ritual playback controls">
+      <button type="button" class="btn" id="btn-play">Pause</button>
+      <button type="button" class="btn" id="btn-replay">Replay ritual</button>
+      <button type="button" class="btn" id="btn-skip">Skip to ascension</button>
+      <div class="hud-timeline">
+        <nav class="acts" aria-label="Acts">
+          <button type="button" class="act-btn" data-act-seek="1" aria-label="Act I: Clueless in the spaghetti dark"><span aria-hidden="true">I</span></button>
+          <button type="button" class="act-btn" data-act-seek="2" aria-label="Act II: Haemotep awakens"><span aria-hidden="true">II</span></button>
+          <button type="button" class="act-btn" data-act-seek="3" aria-label="Act III: The Blood-Ankh rises"><span aria-hidden="true">III</span></button>
+          <button type="button" class="act-btn" data-act-seek="4" aria-label="Act IV: Metamorphosis"><span aria-hidden="true">IV</span></button>
+          <button type="button" class="act-btn" data-act-seek="5" aria-label="Act V: Blood-Pilled Chad"><span aria-hidden="true">V</span></button>
+        </nav>
+        <input type="range" class="scrub" id="scrub" min="0" max="24" step="0.01" value="0" aria-label="Ritual timeline">
+      </div>
+      <button type="button" class="btn" id="btn-sound" aria-pressed="false">Sound: off</button>
+      <details class="keys">
+        <summary aria-label="Keyboard shortcuts">?</summary>
+        <ul class="keys-list">
+          <li><kbd>Space</kbd> play or pause</li>
+          <li><kbd>R</kbd> replay</li>
+          <li><kbd>M</kbd> sound</li>
+          <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> scrub 1 s</li>
+          <li><kbd>&uarr;</kbd> <kbd>&darr;</kbd> previous or next act</li>
+          <li class="keys-toggle"><label><input type="checkbox" id="single-keys" checked> Single-key shortcuts (R, M)</label></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+  <script type="module" src="scene.js"></script>
 </body>
 </html>
